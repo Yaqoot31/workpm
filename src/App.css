@@ -1,0 +1,198 @@
+/* App-specific styles */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(209, 59, 59, 0.3);
+  color: #111111;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #D13B3B;
+  outline-offset: 2px;
+}
+
+/* Button hover transitions */
+button {
+  transition: all 0.3s ease;
+}
+
+/* Link hover effects */
+a {
+  transition: color 0.3s ease;
+}
+
+/* Card hover effects */
+.skill-card,
+.timeline-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Tab transitions */
+.tab-active,
+.tab-inactive {
+  transition: all 0.3s ease;
+}
+
+/* Form input focus */
+.form-input:focus {
+  border-color: #D13B3B;
+}
+
+/* Image hover effect */
+.img-monochrome {
+  transition: filter 0.5s ease;
+}
+
+.img-monochrome:hover {
+  filter: grayscale(80%) contrast(1.15) brightness(1);
+}
+
+/* Red block animations */
+.red-block {
+  transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+}
+
+/* Section reveal animations */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navigation scroll state */
+nav {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Full screen menu animation */
+.fixed.z-\[100\] {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Menu items stagger animation */
+.fixed.z-\[100\] button {
+  opacity: 0;
+  transform: translateX(20px);
+  animation: menuItemIn 0.4s ease forwards;
+}
+
+.fixed.z-\[100\].translate-x-0 button {
+  animation: menuItemIn 0.4s ease forwards;
+}
+
+@keyframes menuItemIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* WhatsApp float button pulse */
+.whatsapp-float {
+  animation: whatsappPulse 2s infinite;
+}
+
+@keyframes whatsappPulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.6);
+  }
+}
+
+.whatsapp-float:hover {
+  animation: none;
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
+}
+
+/* Timeline line animation */
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 8px;
+  width: 2px;
+  height: 0;
+  background: #D13B3B;
+  transition: height 0.8s ease;
+}
+
+.timeline-item.visible::after {
+  height: calc(100% - 8px);
+}
+
+/* Metric number animation */
+.metric-value {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.metric-value:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 768px) {
+  .font-display {
+    letter-spacing: -0.01em;
+  }
+  
+  h1.font-display {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  
+  h2.font-display {
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+}
+
+/* Print styles */
+@media print {
+  .whatsapp-float,
+  nav,
+  .grain-overlay {
+    display: none !important;
+  }
+  
+  section {
+    page-break-inside: avoid;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
